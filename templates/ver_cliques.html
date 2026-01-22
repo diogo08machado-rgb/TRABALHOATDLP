@@ -21,10 +21,10 @@
             <tbody>
                 {% for clique in cliques %}
                 <tr>
-                    <td>{{ clique.id }}</td>
-                    <td>{{ clique.botao_identificado }}</td>
-                    <td>{{ clique.sequencial_dia }}</td>
-                    <td>{{ clique.data_hora }}</td>
+                    <td>{{ clique['id'] }}</td>
+                    <td>{{ clique['botao_identificado'] }}</td>
+                    <td>{{ clique['sequencial_dia'] }}</td>
+                    <td>{{ clique['data_hora'] }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
