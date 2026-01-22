@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Registos - Registo de Cliques</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="table-container">
+        <h1>Histórico de Cliques</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Botão</th>
+                    <th>Sequencial/Dia</th>
+                    <th>Data e Hora</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for clique in cliques %}
+                <tr>
+                    <td>{{ clique.id }}</td>
+                    <td>{{ clique.botao_identificado }}</td>
+                    <td>{{ clique.sequencial_dia }}</td>
+                    <td>{{ clique.data_hora }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/" class="nav-link">← Voltar à página principal</a>
+    </div>
+</body>
+</html>
