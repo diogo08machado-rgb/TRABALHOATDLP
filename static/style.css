@@ -203,5 +203,11 @@ button[data-botao]:active {
     .botoes {
         grid-template-columns: 1fr;
         grid-template-rows: repeat(4, 1fr);
+        height: 100%; /* Garante que a grelha use o espaço todo */
+    }
+    
+    button[data-botao] {
+        height: 100%; /* Força os botões a ocuparem a altura da linha da grelha */
+        min-height: 0; /* Remove restrições de altura mínima */
     }
 }
