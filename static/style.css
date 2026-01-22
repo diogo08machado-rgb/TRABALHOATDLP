@@ -67,15 +67,15 @@ body {
 }
 
 .botoes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
     flex-grow: 1;
 }
 
 button[data-botao] {
-    font-size: 1.5rem;
+    flex: 1;
+    font-size: 1.8rem;
     font-weight: 700;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 24px;
@@ -84,35 +84,18 @@ button[data-botao] {
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
     position: relative;
     overflow: hidden;
-}
-
-button[data-botao]::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
-    opacity: 0;
-    transition: opacity 0.3s;
+    min-height: 0;
 }
 
 button[data-botao]:hover {
     background-color: var(--button-hover);
     transform: translateY(-4px);
     border-color: var(--accent);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
-}
-
-button[data-botao]:hover::before {
-    opacity: 1;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 button[data-botao]:active {
@@ -156,58 +139,14 @@ button[data-botao]:active {
     color: var(--accent);
 }
 
-@media (max-width: 768px) {
-    .container {
-        padding: 10px;
-        gap: 10px;
-    }
-
-    .header {
-        padding: 12px;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .brand {
-        font-size: 1rem;
-    }
-
-    .contador-dia {
-        font-size: 0.9rem;
-    }
-
-    #total-dia {
-        font-size: 1rem;
-        padding: 2px 10px;
-    }
-
+@media (min-width: 601px) {
     .botoes {
+        display: grid;
         grid-template-columns: 1fr 1fr;
         grid-template-rows: 1fr 1fr;
-        gap: 10px;
+        gap: 20px;
     }
-
     button[data-botao] {
-        font-size: 1.1rem;
-        border-radius: 16px;
-    }
-
-    #mensagens {
-        font-size: 0.85rem;
-        min-height: 40px;
-        padding: 8px;
-    }
-}
-
-@media (max-width: 480px) {
-    .botoes {
-        grid-template-columns: 1fr;
-        grid-template-rows: repeat(4, 1fr);
-        height: 100%; /* Garante que a grelha use o espaço todo */
-    }
-    
-    button[data-botao] {
-        height: 100%; /* Força os botões a ocuparem a altura da linha da grelha */
-        min-height: 0; /* Remove restrições de altura mínima */
+        font-size: 1.5rem;
     }
 }
