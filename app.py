@@ -54,9 +54,27 @@ def registar_clique():
     return jsonify({
         'status': 'sucesso',
         'sequencial': sequencial,
+        'total_dia': sequencial, # O sequencial já representa o total de hoje
         'data': agora.strftime('%d/%m/%Y'),
         'hora': agora.strftime('%H:%M:%S')
     })
+
+@app.route('/get_total_dia')
+def get_total_dia():
+    """Retorna o total de cliques realizados hoje."""
+    agora = datetime.now()
+    data_hoje = agora.strftime('%Y-%m-%d')
+    
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT MAX(sequencial_dia) FROM cliques 
+        WHERE data_hora LIKE ?
+    ''', (f'{data_hoje}%',))
+    resultado = cursor.fetchone()[0]
+    conn.close()
+    
+    return jsonify({'total': resultado if resultado else 0})
 
 @app.route('/ver_cliques')
 def ver_cliques():
