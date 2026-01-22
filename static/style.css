@@ -40,6 +40,7 @@ body {
     background: var(--card-bg);
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
 }
 
 .brand {
@@ -71,6 +72,7 @@ body {
     flex-direction: column;
     gap: 15px;
     flex-grow: 1;
+    min-height: 0; /* Permite que o container flex diminua */
 }
 
 button[data-botao] {
@@ -88,7 +90,7 @@ button[data-botao] {
     align-items: center;
     position: relative;
     overflow: hidden;
-    min-height: 0;
+    min-height: 0; /* Importante para flex: 1 funcionar corretamente */
 }
 
 button[data-botao]:hover {
@@ -113,6 +115,7 @@ button[data-botao]:active {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .success-msg {
@@ -148,5 +151,15 @@ button[data-botao]:active {
     }
     button[data-botao] {
         font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 12px 20px;
+    }
+    button[data-botao] {
+        font-size: 1.5rem;
+        border-radius: 18px;
     }
 }
