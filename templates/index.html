@@ -3,32 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registo de Cliques</title>
+    <title>ClickLog Pro</title>
     <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
-        <div class="contador-dia">
-            Total de hoje: <span id="total-dia">0</span>
+        <div class="header">
+            <div class="brand">ClickLog Pro</div>
+            <div class="contador-dia">
+                <span>Total Hoje</span>
+                <span id="total-dia">0</span>
+            </div>
         </div>
         
         <div class="botoes">
-            <!-- Botões com IDs claros para identificação no backend -->
-            <button data-botao="Botão 1">Botão 1</button>
-            <button data-botao="Botão 2">Botão 2</button>
-            <button data-botao="Botão 3">Botão 3</button>
-            <button data-botao="Botão 4">Botão 4</button>
+            <button data-botao="Botão 1">
+                <span>Botão 1</span>
+            </button>
+            <button data-botao="Botão 2">
+                <span>Botão 2</span>
+            </button>
+            <button data-botao="Botão 3">
+                <span>Botão 3</span>
+            </button>
+            <button data-botao="Botão 4">
+                <span>Botão 4</span>
+            </button>
         </div>
 
-        <!-- Área onde as mensagens de confirmação serão exibidas via JS -->
         <div id="mensagens">
-            Aguardando clique...
+            Aguardando interação do utilizador...
         </div>
 
-        <a href="/ver_cliques" class="nav-link">Visualizar histórico completo</a>
+        <a href="/ver_cliques" class="nav-link">Aceder à Consola de Dados</a>
     </div>
 
-    <!-- JavaScript para manipular cliques e chamadas API -->
     <script src="/static/script.js"></script>
 </body>
 </html>

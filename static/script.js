@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const displayMensagem = document.getElementById('mensagens');
     const displayTotalDia = document.getElementById('total-dia');
 
-    // Função para carregar o total inicial do dia
     async function carregarTotalDia() {
         try {
             const response = await fetch('/get_total_dia');
@@ -20,8 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
         botao.addEventListener('click', async () => {
             const nomeBotao = botao.getAttribute('data-botao');
             
+            // Feedback visual imediato
+            displayMensagem.innerText = 'A processar registo...';
+            
             try {
-                // Fetch API para registar o clique sem refresh
                 const response = await fetch('/registar_clique', {
                     method: 'POST',
                     headers: {
@@ -33,20 +34,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await response.json();
 
                 if (data.status === 'sucesso') {
-                    // Atualiza o contador do dia
                     displayTotalDia.innerText = data.total_dia;
-
-                    // Atualiza a interface com a mensagem de confirmação
                     displayMensagem.innerHTML = `
-                        <div style="color: #27ae60;">
-                            ✅ Clique nº <strong>${data.sequencial}</strong> registado!<br>
-                            <small>Botão: ${nomeBotao} | em ${data.data} às ${data.hora}</small>
-                        </div>
+                        <span class="success-msg">
+                            ✓ Registo #${data.sequencial} efetuado com sucesso às ${data.hora}
+                        </span>
                     `;
+                    
+                    // Pequena animação no contador
+                    displayTotalDia.style.transform = 'scale(1.2)';
+                    setTimeout(() => displayTotalDia.style.transform = 'scale(1)', 200);
                 }
             } catch (error) {
                 console.error('Erro:', error);
-                displayMensagem.innerText = 'Erro ao registar clique.';
+                displayMensagem.innerText = 'Erro na comunicação com o servidor.';
             }
         });
     });
