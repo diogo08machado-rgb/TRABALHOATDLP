@@ -31,11 +31,28 @@
             width: 100%;
             max-width: 1000px;
             background: var(--card-bg);
-            padding: 24px;
-            border-radius: 16px;
+            padding: 32px;
+            border-radius: 24px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             overflow-x: auto;
+            margin: 20px;
+            box-sizing: border-box;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .table-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: -0.025em;
         }
 
         @media (max-width: 600px) {
@@ -125,7 +142,10 @@
 </head>
 <body>
     <div class="table-container">
-        <h1>Consola de Registos Históricos</h1>
+        <div class="table-header">
+            <h1>Cliques Diários</h1>
+            <a href="/" class="nav-link">← Voltar</a>
+        </div>
         <table>
             <thead>
                 <tr>
@@ -146,7 +166,6 @@
                 {% endfor %}
             </tbody>
         </table>
-        <a href="/" class="nav-link">← Voltar ao Painel Principal</a>
     </div>
 </body>
 </html>
