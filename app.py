@@ -78,11 +78,18 @@ def get_total_dia():
 
 @app.route('/ver_cliques')
 def ver_cliques():
-    """Rota para visualizar todos os registos numa tabela."""
+    """Rota para visualizar os registos do dia atual."""
+    from datetime import datetime
+    hoje = datetime.now().strftime('%Y-%m-%d')
+    
     conn = get_db_connection()
-    cliques = conn.execute('SELECT * FROM cliques ORDER BY id DESC').fetchall()
+    # Filtra apenas registos que começam com a data de hoje (YYYY-MM-DD)
+    cliques = conn.execute(
+        'SELECT * FROM cliques WHERE data_hora LIKE ? ORDER BY id DESC', 
+        (f'{hoje}%',)
+    ).fetchall()
     conn.close()
-    return render_template('ver_cliques.html', cliques=cliques)
+    return render_template('ver_cliques.html', cliques=cliques, data_hoje=hoje)
 
 @app.route('/exportar_csv')
 def exportar_csv():
