@@ -7,12 +7,14 @@
     <link rel="stylesheet" href="/static/style.css">
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --secondary-color: #2c3e50;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent: #0ea5e9;
+            --accent-hover: #0284c7;
+            --secondary-color: #e2e8f0;
+            --border: #e2e8f0;
         }
 
         body {
@@ -23,21 +25,21 @@
             padding: 20px;
             display: flex;
             justify-content: center;
-            align-items: center; /* Centraliza verticalmente */
-            height: 100vh; /* Altura fixa da janela */
-            overflow: hidden; /* Remove scroll da página inteira */
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
             box-sizing: border-box;
         }
 
         .table-container {
             width: 100%;
             max-width: 1000px;
-            max-height: 90vh; /* Altura máxima do cartão */
+            max-height: 90vh;
             background: var(--card-bg);
             padding: 32px;
             border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
             display: flex;
             flex-direction: column;
             margin: 20px;
@@ -45,23 +47,25 @@
         }
 
         .table-wrapper {
-            overflow-y: auto; /* Scroll apenas na tabela */
+            overflow-y: auto;
             flex-grow: 1;
-            margin-right: -10px; /* Ajuste para a scrollbar não comer espaço */
+            margin-right: -10px;
             padding-right: 10px;
         }
 
-        /* Estilização da Scrollbar para ficar profissional */
         .table-wrapper::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
         }
         .table-wrapper::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
+            background: #f1f5f9;
             border-radius: 10px;
         }
         .table-wrapper::-webkit-scrollbar-thumb {
-            background: var(--accent);
+            background: #cbd5e1;
             border-radius: 10px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
         }
 
         .table-header {
@@ -70,18 +74,19 @@
             align-items: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border);
         }
 
         .table-header h1 {
             margin: 0;
             font-size: 1.8rem;
             letter-spacing: -0.025em;
+            color: var(--text-main);
         }
 
         .btn-download {
             background: var(--accent);
-            color: var(--bg-color);
+            color: white;
             text-decoration: none;
             padding: 8px 16px;
             border-radius: 8px;
@@ -95,53 +100,33 @@
 
         .btn-download:hover {
             transform: translateY(-2px);
-            filter: brightness(1.1);
-            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            background: var(--accent-hover);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 10px;
-            }
-            .table-container {
-                padding: 15px;
-            }
-            th, td {
-                padding: 10px 8px;
-                font-size: 0.8rem;
-            }
-            h1 {
-                font-size: 1.2rem;
-            }
-            .badge {
-                font-size: 0.75rem;
-                padding: 2px 4px;
-            }
-        }
-
-        h1 {
-            color: var(--accent);
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            font-weight: 700;
+            body { padding: 10px; }
+            .table-container { padding: 15px; }
+            th, td { padding: 10px 8px; font-size: 0.8rem; }
+            h1 { font-size: 1.2rem; }
         }
 
         table {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            margin-bottom: 20px;
         }
 
         th {
-            background: #334155;
+            background: #f1f5f9;
             color: var(--text-main);
             font-weight: 600;
             text-align: left;
             padding: 12px 16px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border);
         }
 
         th:first-child { border-top-left-radius: 8px; }
@@ -149,38 +134,38 @@
 
         td {
             padding: 14px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border);
             font-size: 0.95rem;
-            color: var(--text-muted);
+            color: var(--text-main);
         }
 
         tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
-            color: var(--text-main);
+            background: #f8fafc;
         }
 
         tr:last-child td { border-bottom: none; }
 
         .nav-link {
             display: inline-block;
-            color: var(--accent);
+            color: var(--text-muted);
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
-            transition: transform 0.2s;
+            transition: color 0.2s;
         }
 
         .nav-link:hover {
-            transform: translateX(-4px);
+            color: var(--accent);
         }
 
         .badge {
-            background: rgba(56, 189, 248, 0.1);
+            background: #f0f9ff;
             color: var(--accent);
             padding: 4px 8px;
             border-radius: 6px;
             font-size: 0.85rem;
             font-weight: 600;
+            border: 1px solid #bae6fd;
         }
     </style>
 </head>

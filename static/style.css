@@ -1,12 +1,13 @@
 :root {
-    --bg-color: #0f172a;
-    --card-bg: #1e293b;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --accent: #38bdf8;
-    --button-bg: #334155;
-    --button-hover: #475569;
-    --success: #22c55e;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent: #0ea5e9;
+    --accent-hover: #0284c7;
+    --success: #10b981;
+    --button-bg: #f1f5f9;
+    --button-hover: #e2e8f0;
 }
 
 body {
@@ -39,7 +40,8 @@ body {
     padding: 20px;
     background: var(--card-bg);
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     flex-shrink: 0;
 }
 
@@ -56,11 +58,12 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    color: var(--text-main);
 }
 
 #total-dia {
     background: var(--accent);
-    color: var(--bg-color);
+    color: white;
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 1.2rem;
@@ -72,16 +75,16 @@ body {
     flex-direction: column;
     gap: 15px;
     flex-grow: 1;
-    min-height: 0; /* Permite que o container flex diminua */
+    min-height: 0;
 }
 
 button[data-botao] {
     flex: 1;
     font-size: 1.8rem;
     font-weight: 700;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 2px solid #e2e8f0;
     border-radius: 24px;
-    background-color: var(--button-bg);
+    background-color: var(--card-bg);
     color: var(--text-main);
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -90,14 +93,14 @@ button[data-botao] {
     align-items: center;
     position: relative;
     overflow: hidden;
-    min-height: 0; /* Importante para flex: 1 funcionar corretamente */
+    min-height: 0;
 }
 
 button[data-botao]:hover {
-    background-color: var(--button-hover);
+    background-color: #f0f9ff;
     transform: translateY(-4px);
     border-color: var(--accent);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.1);
 }
 
 button[data-botao]:active {
@@ -109,13 +112,14 @@ button[data-botao]:active {
     padding: 15px;
     font-size: 0.95rem;
     color: var(--text-muted);
-    background: rgba(30, 41, 59, 0.5);
+    background: #f1f5f9;
     border-radius: 12px;
     min-height: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
+    border: 1px dashed #cbd5e1;
 }
 
 .success-msg {
@@ -130,28 +134,27 @@ button[data-botao]:active {
 }
 
 .btn-history {
-    background: var(--button-bg);
-    color: var(--text-main);
+    background: var(--accent);
+    color: white;
     text-decoration: none;
     padding: 12px 24px;
     border-radius: 12px;
     font-weight: 600;
     font-size: 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s;
 }
 
 .btn-history:hover {
-    background: var(--button-hover);
-    border-color: var(--accent);
+    background: var(--accent-hover);
     transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
 }
 
 .nav-link {
     position: fixed;
     bottom: 15px;
     right: 15px;
-    opacity: 0.05;
+    opacity: 0.3;
     font-size: 0.75rem;
     color: var(--text-muted);
     text-decoration: none;
@@ -162,8 +165,9 @@ button[data-botao]:active {
 
 .nav-link:hover {
     opacity: 1;
-    background: var(--card-bg);
+    background: white;
     color: var(--accent);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 @media (min-width: 601px) {
