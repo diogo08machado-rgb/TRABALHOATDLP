@@ -79,6 +79,26 @@
             letter-spacing: -0.025em;
         }
 
+        .btn-download {
+            background: var(--accent);
+            color: var(--bg-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 10px;
@@ -168,7 +188,12 @@
     <div class="table-container">
         <div class="table-header">
             <h1>Cliques Diários</h1>
-            <a href="/" class="nav-link">← Voltar</a>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a href="/exportar_csv" class="btn-download" title="Descarregar para Excel">
+                    📥 Exportar CSV
+                </a>
+                <a href="/" class="nav-link" style="position: static; opacity: 1;">← Voltar</a>
+            </div>
         </div>
         <div class="table-wrapper">
             <table>

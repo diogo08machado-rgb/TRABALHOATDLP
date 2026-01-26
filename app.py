@@ -84,6 +84,37 @@ def ver_cliques():
     conn.close()
     return render_template('ver_cliques.html', cliques=cliques)
 
+@app.route('/exportar_csv')
+def exportar_csv():
+    """Gera um ficheiro CSV com todos os registos para download."""
+    import io
+    import csv
+    from flask import Response
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('SELECT id, botao_identificado, sequencial_dia, data_hora FROM cliques ORDER BY id ASC')
+    rows = cursor.fetchall()
+    conn.close()
+
+    # Criar um buffer em memória para o CSV
+    output = io.StringIO()
+    writer = csv.writer(output)
+    
+    # Cabeçalhos do CSV organizados para Excel
+    writer.writerow(['ID Registro', 'Botão Clicado', 'Sequencial do Dia', 'Data e Hora'])
+    
+    for row in rows:
+        writer.writerow(row)
+
+    output.seek(0)
+    
+    return Response(
+        output.getvalue(),
+        mimetype="text/csv",
+        headers={"Content-disposition": "attachment; filename=relatorio_cliques.csv"}
+    )
+
 if __name__ == '__main__':
     # Bind na porta 5000 para o Replit
     app.run(host='0.0.0.0', port=5000, debug=True)
